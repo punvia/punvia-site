@@ -4,27 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Punvia — Calm, curious games for young children</title>
-  <meta name="description" content="Punvia LLC makes gentle, ad-free games for children ages 3 to 8. Our first game, Peekaboo Trail, is a hidden-object adventure with narrated storybooks, coming soon to iPad and iPhone.">
-  <meta property="og:title" content="Punvia — Calm, curious games for young children">
-  <meta property="og:description" content="Peekaboo Trail: a hidden-object adventure for ages 3–8. No ads, no tracking, never a penalty.">
+  <meta name="description" content="Punvia LLC makes gentle, ad-free games for children ages 3 to 8. Our first game, Peekaboo Trail, is a hidden-picture adventure with read-aloud storybooks, coming soon to iPad and iPhone.">
+  <meta property="og:title" content="Peekaboo Trail by Punvia — hidden pictures & storybooks">
+  <meta property="og:description" content="Follow the trail through five painted worlds. Find hidden things, collect explorers, and hear a new storybook page after every level. No ads, no timers, ages 3–8.">
   <meta property="og:image" content="https://punvia.com/assets/shots/map.jpg">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#FFF9F2">
+  <meta name="theme-color" content="#FFF8EE">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/hunt.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Punvia home">
-      <img class="icon" src="assets/punvia-icon.svg" alt="" width="34" height="34">
-      <img class="word" src="assets/punvia-wordmark.svg" alt="punvia" width="62" height="22">
+      <img class="icon" src="assets/punvia-icon.svg" alt="" width="38" height="38">
+      <img class="word" src="assets/punvia-wordmark.svg" alt="punvia" width="68" height="24">
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#peekaboo-trail">Peekaboo Trail</a>
+      <a href="#worlds">Worlds</a>
       <a href="#approach">Our approach</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
@@ -35,207 +39,308 @@
 <main id="main">
 
   <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero doodle-bg" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Punvia · games for ages 3–8</span>
-        <h1 id="hero-title">Calm, curious games where <span class="accent">every child wins</span>.</h1>
-        <p class="lead">Punvia is a small studio that makes gentle, beautiful games for young children. No ads, no timers, no tracking. Just picture-book worlds to explore, stories to hear, and the joy of finding things.</p>
+        <span class="kicker"><img src="assets/punvia-icon.svg" alt="" width="28" height="28">Games for ages 3–8</span>
+        <h1 id="hero-title">Calm, curious games where <span class="scribble">every child wins<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C40 4 78 18 118 9 S178 5 197 12"/></svg></span>.</h1>
+        <p class="lead">Punvia is a small studio making gentle, beautiful games for young children. No ads, no timers, no tracking. Just picture-book worlds to explore, stories to hear, and the joy of finding things.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#peekaboo-trail">Meet Peekaboo Trail</a>
-          <a class="btn btn-ghost" href="#watch">Watch it play</a>
+          <a class="btn btn-sun" href="#worlds">See the five worlds</a>
         </div>
-        <div class="soon"><span class="dot" aria-hidden="true"></span> Peekaboo Trail is coming soon to the App Store for iPad and iPhone.</div>
+        <div class="soon-sticker">
+          <img src="assets/peekaboo-trail-icon.png" alt="" width="50" height="50">
+          <div><b>Peekaboo Trail</b><span>Coming soon to the App Store for iPad and iPhone</span></div>
+        </div>
       </div>
+
       <div class="hero-art">
-        <div class="device"><img src="assets/shots/map.jpg" alt="The Peekaboo Trail map: a winding trail of picture levels through autumn fields and a snowy village, with a little detective chick explorer." width="1600" height="1103"></div>
-        <img class="badge-icon" src="assets/peekaboo-trail-icon.png" alt="Peekaboo Trail app icon" width="112" height="112">
+        <div class="hero-book"><img src="assets/art/cover-meadow.jpg" alt="The cover of the Meadow storybook: Pip the squirrel skipping down a flowery path with a basket of treasures." width="720" height="960"></div>
+        <div class="hero-shot"><img src="assets/shots/map.jpg" alt="The Peekaboo Trail map: a winding trail of picture levels through autumn fields and a snowy village." width="1600" height="1103"></div>
+        <img class="hero-pip" src="assets/art/explorer-chick.webp" alt="" width="196" height="256">
+        <img class="hero-sticker" src="assets/art/golden-sticker.webp" alt="" width="212" height="200">
+        <div class="hero-note hand" aria-hidden="true">Psst… someone's hiding on this page!
+          <svg viewBox="0 0 70 40"><path d="M4 4 C20 30 40 34 62 30 M52 22 L63 30 L52 37"/></svg>
+        </div>
+        <button class="hider" data-id="fox" data-name="Fox Scout" style="left:30%; top:-6px; transform:rotate(-14deg)" aria-label="Find the hidden explorer Fox Scout">
+          <img src="assets/art/explorer-fox.webp" alt="" width="62" height="62"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 7 C80 6 95 28 93 53 C91 80 69 95 45 93 C20 91 5 71 7 47 C9 23 28 9 57 10"/></svg>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Game intro + video -->
-  <section id="peekaboo-trail" class="tint-paper" aria-labelledby="pt-title">
-    <div class="wrap intro-grid">
-      <div id="watch">
-        <div class="video-card">
-          <video src="assets/demo.mp4" poster="assets/shots/demo-poster.jpg" controls muted playsinline loop preload="none" width="1280" height="882" aria-describedby="video-caption"></video>
-        </div>
-        <p class="caption" id="video-caption">A short look at play on iPad: finding everything in the Busy Kitchen, then on into the Deep Forest. (No sound.)</p>
-      </div>
+  <!-- Meet the game -->
+  <section id="peekaboo-trail" class="bg-paper wave-top" aria-labelledby="pt-title">
+    <div class="wrap meet">
       <div>
         <div class="app-line">
-          <img src="assets/peekaboo-trail-icon.png" alt="" width="72" height="72">
+          <img src="assets/peekaboo-trail-icon.png" alt="" width="88" height="88">
           <div>
-            <h2 id="pt-title" style="margin:0">Peekaboo Trail</h2>
-            <div class="meta">Hidden-object adventure · ages 3–8 · iPad and iPhone</div>
+            <h2 id="pt-title">Peekaboo Trail</h2>
+            <div class="meta">Hidden pictures &amp; storybooks · ages 3–8</div>
           </div>
         </div>
-        <p>Peekaboo Trail is a hidden-object game made for small hands and big curiosity. Children follow a winding trail through hand-painted worlds: a sunny meadow, a lily pond, a valley of shadows, a woodland full of words and a manor full of silly mysteries.</p>
-        <p>In each picture there is a list of things to find: a cupcake, an owl, a rolling pin, a fox. Tap one and it is circled and ticked off, with a cheer from your child's explorer. Finish a level and a new page of that world's storybook opens, read aloud.</p>
+        <p>A hidden-object game made for small hands and big curiosity. Children follow a winding trail through hand-painted worlds, from a sunny meadow and a lily pond to a valley of shadows, a woodland full of words and a manor full of silly mysteries.</p>
+        <p>In each picture there's a list of things to find: a cupcake, an owl, a rolling pin, a fox. Tap one and it's circled and ticked off, with a cheer from your child's explorer. Finish a level, and the next page of that world's storybook opens and is read aloud.</p>
         <div class="facts">
           <div class="fact"><b>90</b><span>hand-made levels</span></div>
-          <div class="fact"><b>5</b><span>worlds, each with its own story</span></div>
+          <div class="fact"><b>5</b><span>worlds, each with a story</span></div>
           <div class="fact"><b>19</b><span>explorers to collect</span></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Approach / ideology -->
-  <section id="approach" aria-labelledby="approach-title">
-    <div class="wrap">
-      <div class="section-head center">
-        <span class="eyebrow">Our approach</span>
-        <h2 id="approach-title">Made the way we'd want for our own kids</h2>
-        <p class="lead" style="margin-inline:auto">Young children learn best when they feel safe, curious and in control. So we set a few rules for ourselves and build everything around them.</p>
-      </div>
-      <div class="principles">
-        <div class="principle"><span class="emoji" aria-hidden="true">💛</span><h3>Never punish</h3><p>No timers, no lives, no "game over". Missed taps are never counted, hints never run out, and finishing a level always earns stars.</p></div>
-        <div class="principle"><span class="emoji" aria-hidden="true">👀</span><h3>Teach without words</h3><p>Every new kind of hunt starts easy, with a picture-only demo, so children who can't read yet can still play on their own.</p></div>
-        <div class="principle"><span class="emoji" aria-hidden="true">🌙</span><h3>Short, calm sessions</h3><p>A level takes a few minutes, and each one ends at a natural stopping point, often a story page, so screen time ends kindly.</p></div>
-        <div class="principle"><span class="emoji" aria-hidden="true">🧩</span><h3>Grows with your child</h3><p>The trail climbs gently from age 3 to age 8, from finding big friendly things to shadows, numbers, letter sounds and riddles.</p></div>
-        <div class="principle"><span class="emoji" aria-hidden="true">🌈</span><h3>Everyone can play</h3><p>Clues can be read aloud, colors always come with a pattern for color-blind players, and nothing is too small to tap.</p></div>
-        <div class="principle"><span class="emoji" aria-hidden="true">🔒</span><h3>Private by design</h3><p>No ads, no accounts, no analytics, no tracking. The game doesn't connect to the internet, and nothing your child does leaves the device.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="tint-paper" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Inside the game</span>
-        <h2 id="features-title">Much more than "find the thing"</h2>
-      </div>
-
-      <div class="feature">
-        <div class="feature-media"><img src="assets/shots/play.jpg" alt="Level 4, Busy Kitchen: a painted kitchen with found items circled in red and a checklist beside it showing 4 of 7 found." loading="lazy" width="1600" height="1103"></div>
-        <div>
-          <span class="tag coral">Eight ways to hunt</span>
-          <h3>Picture-book scenes, new challenges as they grow</h3>
-          <p>Every level has its own painted picture. As children move along the trail, new kinds of hunts arrive one at a time, each introduced gently:</p>
-          <div class="chips">
-            <span class="chip">Classic picture lists</span><span class="chip">Counting</span><span class="chip">Colors &amp; shapes</span><span class="chip">Shadows</span><span class="chip">Numbers in order</span><span class="chip">Words &amp; letter sounds</span><span class="chip">Riddles</span><span class="chip">Silly mysteries</span>
-          </div>
-          <p style="margin-top:16px">Unlimited hints glow softly over the right area first, then point to the exact spot, so no one ever gets stuck.</p>
-        </div>
-      </div>
-
-      <div class="feature flip">
-        <div class="feature-media"><img src="assets/shots/book.jpg" alt="An open storybook: a watercolor duckling with a paintbrush beside the text 'The Lily Pond has lost its rainbow!', with the word being read highlighted." loading="lazy" width="1600" height="1103"></div>
-        <div>
-          <span class="tag blue">Storybooks</span>
-          <h3>Every level adds a page to a story</h3>
-          <p>Each world has its own hero and its own picture book: Pip the squirrel, Lulu the duckling, Bea the badger, Ollie and Mo. Each level finished opens the next page.</p>
-          <ul>
-            <li>Read aloud by a warm recorded voice, with each word lit up as it's spoken.</li>
-            <li>Told three ways, for ages 3–4, 5–6 and 7–8, over the same pictures.</li>
-            <li>"I'll read" mode keeps the words but turns the voice off, for reading together.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-media"><img src="assets/shots/words.jpg" alt="My Word Book: an A to Z list of collected words, such as Airplane, Anchor, Banana, Barn, Basket and Bat, each with a picture." loading="lazy" width="1600" height="1103"></div>
-        <div>
-          <span class="tag green">Early literacy</span>
-          <h3>A word book they fill themselves</h3>
-          <p>Letter hunts ("find things that start with B") save each word to the child's own A-to-Z word book, as a sticker cut from the picture where they found it. Tap a word to hear it: "B is for basket!"</p>
-          <p>By the end of the trail, every letter of the alphabet has words to collect.</p>
-        </div>
-      </div>
-
-      <div class="feature flip">
-        <div class="feature-media"><img src="assets/shots/players.jpg" alt="A bubble-shaped 'Who's playing?' pop-up over the map with two players, Mia and Leo, each with their own explorer." loading="lazy" width="1600" height="1103"></div>
-        <div>
-          <span class="tag purple">For the whole family</span>
-          <h3>Each child gets their own trail</h3>
-          <p>Brothers and sisters can share one iPad. Each player has their own stars, explorer, word book and story pages, and the storybook is told at the right length for each child's age.</p>
-          <ul>
-            <li>A hidden golden sticker in every level gives curious players a third star.</li>
-            <li>Stars unlock 19 explorers, from Detective Chick to Raccoon Riddler.</li>
-            <li>A Parents Corner behind a grown-ups-only check holds sound, narration and player settings.</li>
-          </ul>
-        </div>
+      <div class="meet-media">
+        <div class="device"><img src="assets/shots/play.jpg" alt="Level 4, Busy Kitchen: a painted kitchen with found items circled in red and a checklist beside it showing 4 of 7 found." width="1600" height="1103" loading="lazy"></div>
+        <img class="peek" src="assets/art/hero-mo-happy.webp" alt="" width="278" height="360" loading="lazy">
       </div>
     </div>
   </section>
 
   <!-- Worlds -->
-  <section class="tint-sky" aria-labelledby="worlds-title">
+  <section id="worlds" class="bg-sky wave-top" aria-labelledby="worlds-title">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow">The trail</span>
-        <h2 id="worlds-title">Five worlds, five stories</h2>
-        <p class="lead" style="margin-inline:auto">Each world is a chapter of the trail and a picture book of its own, written for the age its levels are made for.</p>
+        <h2 id="worlds-title">Five worlds, five picture books</h2>
+        <p class="lead">Each world is a chapter of the trail with a hero of its own, and a storybook written for the age its levels are made for.</p>
       </div>
-      <div class="worlds">
-        <div class="world"><div class="levels">Levels 1–10</div><h3>🌼 Meadow</h3><p>Pip the squirrel gathers a gift from every place for Grandma's party.</p><span class="age">Ages 3–4</span></div>
-        <div class="world"><div class="levels">Levels 11–30</div><h3>🐸 Lily Pond</h3><p>Lulu the duckling collects colors to paint the pond's missing rainbow.</p><span class="age">Ages 4–5</span></div>
-        <div class="world"><div class="levels">Levels 31–50</div><h3>🌑 Shadow Valley</h3><p>Bea the badger helps a little lost shadow find who it belongs to.</p><span class="age">Ages 5–6</span></div>
-        <div class="world"><div class="levels">Levels 51–70</div><h3>📚 Storybook Woods</h3><p>Ollie finds the words that blew out of the Talking Tree's book.</p><span class="age">Ages 6–7</span></div>
-        <div class="world"><div class="levels">Levels 71–90</div><h3>🏚️ Mystery Manor</h3><p>Mo the otter finds out who keeps mixing things up all over town.</p><span class="age">Ages 7–8</span></div>
+      <div class="shelf">
+        <article class="book">
+          <img class="hero-pop" src="assets/art/hero-pip-happy.webp" alt="" width="352" height="360" loading="lazy">
+          <div class="cover"><img src="assets/art/cover-meadow.jpg" alt="Meadow storybook cover with Pip the squirrel." width="720" height="960" loading="lazy"><span class="ribbon">Ages 3–4</span></div>
+          <div class="book-text"><h3>Meadow</h3><div class="levels">Levels 1–10</div><p>Pip the squirrel gathers a gift from every place for Grandma's party.</p></div>
+        </article>
+        <article class="book">
+          <img class="hero-pop" src="assets/art/hero-lulu-happy.webp" alt="" width="289" height="360" loading="lazy">
+          <div class="cover"><img src="assets/art/cover-lilypond.jpg" alt="Lily Pond storybook cover with Lulu the duckling under a rainbow." width="720" height="960" loading="lazy"><span class="ribbon">Ages 4–5</span></div>
+          <div class="book-text"><h3>Lily Pond</h3><div class="levels">Levels 11–30</div><p>Lulu the duckling collects colors to paint the pond's missing rainbow.</p></div>
+        </article>
+        <article class="book">
+          <img class="hero-pop" src="assets/art/hero-bea-happy.webp" alt="" width="321" height="360" loading="lazy">
+          <div class="cover"><img src="assets/art/cover-shadow.jpg" alt="Shadow Valley storybook cover with Bea the badger on a rooftop at night." width="720" height="960" loading="lazy"><span class="ribbon">Ages 5–6</span></div>
+          <div class="book-text"><h3>Shadow Valley</h3><div class="levels">Levels 31–50</div><p>Bea the badger helps a little lost shadow find who it belongs to.</p></div>
+        </article>
+        <article class="book">
+          <img class="hero-pop" src="assets/art/hero-ollie-happy.webp" alt="" width="278" height="360" loading="lazy">
+          <div class="cover"><img src="assets/art/cover-woods.jpg" alt="Storybook Woods cover with Ollie beside the Talking Tree." width="720" height="960" loading="lazy"><span class="ribbon">Ages 6–7</span></div>
+          <div class="book-text"><h3>Storybook Woods</h3><div class="levels">Levels 51–70</div><p>Ollie finds the words that blew out of the Talking Tree's book.</p></div>
+          <button class="hider" data-id="owl" data-name="Owl Bookworm" style="left:-26px; top:40%; transform:rotate(-12deg)" aria-label="Find the hidden explorer Owl Bookworm">
+            <img src="assets/art/explorer-owl.webp" alt="" width="62" height="62"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 7 C80 6 95 28 93 53 C91 80 69 95 45 93 C20 91 5 71 7 47 C9 23 28 9 57 10"/></svg>
+          </button>
+        </article>
+        <article class="book">
+          <img class="hero-pop" src="assets/art/hero-mo-surprised.webp" alt="" width="278" height="360" loading="lazy">
+          <div class="cover"><img src="assets/art/cover-manor.jpg" alt="Mystery Manor storybook cover with Mo the otter holding a magnifying glass." width="720" height="960" loading="lazy"><span class="ribbon">Ages 7–8</span></div>
+          <div class="book-text"><h3>Mystery Manor</h3><div class="levels">Levels 71–90</div><p>Mo the otter finds out who keeps mixing things up all over town.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features: the App Store screenshot headlines -->
+  <section class="bg-cream wave-top doodle-bg" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-title">Much more than “find the thing”</h2>
+      </div>
+
+      <div class="feature">
+        <div class="feature-media tape">
+          <div class="frame"><img src="assets/shots/play.jpg" alt="The Busy Kitchen level with found items circled and a checklist." width="1600" height="1103" loading="lazy"></div>
+          <img class="buddy" src="assets/art/explorer-chick.webp" alt="" width="196" height="256" loading="lazy">
+        </div>
+        <div>
+          <span class="tag coral">Eight ways to hunt</span>
+          <h3>New hunts as they grow</h3>
+          <p>Every level has its own painted picture. Along the trail, new kinds of hunts arrive one at a time, each starting with a picture-only demo so even non-readers can play alone:</p>
+          <div class="chips">
+            <span class="chip">Picture lists</span><span class="chip">Counting</span><span class="chip">Colors &amp; shapes</span><span class="chip">Shadows</span><span class="chip">Numbers in order</span><span class="chip">Letter sounds</span><span class="chip">Riddles</span><span class="chip">Silly mysteries</span>
+          </div>
+          <p>Hints never run out. They glow softly over the right area first, then point to the exact spot, so no one ever gets stuck.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-media tape blue one">
+          <div class="frame"><img src="assets/shots/book.jpg" alt="An open storybook page about Lulu the duckling, with the word being read highlighted." width="1600" height="1103" loading="lazy"></div>
+          <img class="buddy" src="assets/art/hero-lulu-pointing.webp" alt="" width="289" height="360" loading="lazy">
+        </div>
+        <div>
+          <span class="tag blue">Storybooks</span>
+          <h3>A story after every level</h3>
+          <p>Each world has its own hero and picture book: Pip the squirrel, Lulu the duckling, Bea the badger, Ollie and Mo. Every level finished opens the next page.</p>
+          <ul>
+            <li>Read aloud by a warm recorded voice, each word lit up as it's spoken.</li>
+            <li>Told three ways, for ages 3–4, 5–6 and 7–8, over the same pictures.</li>
+            <li>“I'll read” mode keeps the words and turns the voice off, for reading together.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-media tape green">
+          <div class="frame"><img src="assets/shots/words.jpg" alt="My Word Book: an A to Z list of collected words, each with a picture." width="1600" height="1103" loading="lazy"></div>
+          <img class="buddy" src="assets/art/explorer-bunny.webp" alt="" width="200" height="256" loading="lazy">
+          <button class="hider" data-id="frog" data-name="Froggy Finder" style="left:-20px; top:-34px; transform:rotate(-10deg)" aria-label="Find the hidden explorer Froggy Finder">
+            <img src="assets/art/explorer-frog.webp" alt="" width="62" height="62"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 7 C80 6 95 28 93 53 C91 80 69 95 45 93 C20 91 5 71 7 47 C9 23 28 9 57 10"/></svg>
+          </button>
+        </div>
+        <div>
+          <span class="tag green">Early reading</span>
+          <h3>A word book they fill themselves</h3>
+          <p>Letter hunts (“find things that start with B”) save each word to your child's own A-to-Z book, as a sticker cut from the picture where they found it. Tap a word to hear it: “B is for basket!”</p>
+          <p>By the end of the trail, every letter of the alphabet has words to collect.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-media tape pink one">
+          <div class="frame"><img src="assets/shots/players.jpg" alt="A bubble-shaped “Who's playing?” pop-up over the map with two players, each with their own explorer." width="1600" height="1103" loading="lazy"></div>
+          <img class="buddy" src="assets/art/explorer-panda.webp" alt="" width="200" height="256" loading="lazy">
+        </div>
+        <div>
+          <span class="tag purple">For the whole family</span>
+          <h3>Every child gets their own trail</h3>
+          <p>Brothers and sisters can share one iPad. Each player has their own stars, explorer, word book and story pages, and the storybook is told at the right length for each child's age.</p>
+          <ul>
+            <li>A golden sticker hides in every level for a third star.</li>
+            <li>A Parents Corner, behind a grown-ups-only check, holds sound, narration and player settings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explorers -->
+  <section class="parade-section bg-butter wave-top" aria-labelledby="explorers-title">
+    <div class="wrap">
+      <div class="section-head center" style="margin-bottom:10px">
+        <h2 id="explorers-title">Collect 19 explorers</h2>
+        <p class="lead">Stars from every level unlock new friends to play as, from Detective Chick to the Golden Explorer.</p>
+      </div>
+    </div>
+    <div class="parade-track">
+      <ul class="parade" id="parade" aria-label="The 19 explorers">
+        <li><img src="assets/art/explorer-chick.webp" alt="" width="132" height="132" loading="lazy"><span>Detective Chick</span></li>
+        <li><img src="assets/art/explorer-bunny.webp" alt="" width="132" height="132" loading="lazy"><span>Explorer Bunny</span></li>
+        <li><img src="assets/art/explorer-dorothy.webp" alt="" width="132" height="132" loading="lazy"><span>Piggy Dorothy</span></li>
+        <li><img src="assets/art/explorer-fox.webp" alt="" width="132" height="132" loading="lazy"><span>Fox Scout</span></li>
+        <li><img src="assets/art/explorer-zachary.webp" alt="" width="132" height="132" loading="lazy"><span>Bunny Zachary</span></li>
+        <li><img src="assets/art/explorer-panda.webp" alt="" width="132" height="132" loading="lazy"><span>Panda Pal</span></li>
+        <li><img src="assets/art/explorer-bradley.webp" alt="" width="132" height="132" loading="lazy"><span>Pony Bradley</span></li>
+        <li><img src="assets/art/explorer-dino.webp" alt="" width="132" height="132" loading="lazy"><span>Dino Ranger</span></li>
+        <li><img src="assets/art/explorer-kitten.webp" alt="" width="132" height="132" loading="lazy"><span>Kitten Sleuth</span></li>
+        <li><img src="assets/art/explorer-robot.webp" alt="" width="132" height="132" loading="lazy"><span>Robo Finder</span></li>
+        <li><img src="assets/art/explorer-penguin.webp" alt="" width="132" height="132" loading="lazy"><span>Penguin Pathfinder</span></li>
+        <li><img src="assets/art/explorer-bee.webp" alt="" width="132" height="132" loading="lazy"><span>Bumble Bee Buddy</span></li>
+        <li><img src="assets/art/explorer-frog.webp" alt="" width="132" height="132" loading="lazy"><span>Froggy Finder</span></li>
+        <li><img src="assets/art/explorer-turtle.webp" alt="" width="132" height="132" loading="lazy"><span>Turtle Tracker</span></li>
+        <li><img src="assets/art/explorer-owl.webp" alt="" width="132" height="132" loading="lazy"><span>Owl Bookworm</span></li>
+        <li><img src="assets/art/explorer-hedgehog.webp" alt="" width="132" height="132" loading="lazy"><span>Hedgehog Hiker</span></li>
+        <li><img src="assets/art/explorer-mouse.webp" alt="" width="132" height="132" loading="lazy"><span>Mouse Sleuth</span></li>
+        <li><img src="assets/art/explorer-raccoon.webp" alt="" width="132" height="132" loading="lazy"><span>Raccoon Riddler</span></li>
+        <li><img src="assets/art/explorer-golden.webp" alt="" width="132" height="132" loading="lazy"><span>Golden Explorer</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" class="bg-paper wave-top" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2 id="approach-title">Made the way we'd want it for our own kids</h2>
+        <p class="lead">Young children learn best when they feel safe, curious and in control. So we set a few rules for ourselves and build everything around them.</p>
+      </div>
+      <div class="principles">
+        <div class="principle"><img src="assets/art/hero-lulu-happy.webp" alt="" width="104" height="104" loading="lazy"><h3>Never punish</h3><p>No timers, no lives, no “game over”. Missed taps are never counted, hints never run out, and finishing a level always earns stars.</p></div>
+        <div class="principle"><img src="assets/art/hero-ollie-pointing.webp" alt="" width="104" height="104" loading="lazy"><h3>Teach without words</h3><p>Every new kind of hunt starts easy, with a picture-only demo, so children who can't read yet can still play on their own.</p></div>
+        <div class="principle"><img src="assets/art/hero-bea-walking.webp" alt="" width="104" height="104" loading="lazy"><h3>Short, calm sessions</h3><p>A level takes a few minutes and ends at a natural stopping point, often a story page, so screen time ends kindly.</p></div>
+        <div class="principle"><img src="assets/art/hero-pip-walking.webp" alt="" width="104" height="104" loading="lazy"><h3>Grows with your child</h3><p>The trail climbs gently from age 3 to age 8, from big friendly things to shadows, numbers, letter sounds and riddles.</p></div>
+        <div class="principle"><img src="assets/art/explorer-dorothy.webp" alt="" width="104" height="104" loading="lazy"><h3>Everyone can play</h3><p>Clues can be read aloud, colors always come with a pattern for color-blind players, and nothing is too small to tap.</p></div>
+        <div class="principle"><img src="assets/art/explorer-kitten.webp" alt="" width="104" height="104" loading="lazy"><h3>Private by design</h3><p>No ads, no accounts, no analytics, no tracking. The game doesn't connect to the internet, and nothing your child does leaves the device.</p></div>
       </div>
     </div>
   </section>
 
   <!-- Gallery -->
-  <section aria-labelledby="gallery-title">
+  <section class="bg-sky wave-top" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Screenshots</span>
         <h2 id="gallery-title">A look around</h2>
-        <p>Scroll sideways to see more. All screenshots are from iPad.</p>
+        <p class="lead">Scroll sideways to see more. All screenshots are from iPad.</p>
       </div>
       <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways">
-        <figure><img src="assets/shots/map.jpg" alt="The trail map in autumn and winter, with level pictures along a winding path." loading="lazy" width="1600" height="1103"><figcaption>The trail map: one painted path through every world.</figcaption></figure>
-        <figure><img src="assets/shots/play.jpg" alt="The Busy Kitchen level with found items circled." loading="lazy" width="1600" height="1103"><figcaption>Finding things in the Busy Kitchen.</figcaption></figure>
-        <figure><img src="assets/shots/shelf.jpg" alt="A wooden bookshelf with five illustrated storybooks." loading="lazy" width="1600" height="1103"><figcaption>My Storybooks: one book for each world.</figcaption></figure>
-        <figure><img src="assets/shots/book.jpg" alt="An open storybook page about Lulu the duckling." loading="lazy" width="1600" height="1103"><figcaption>Story pages are read aloud, word by word.</figcaption></figure>
-        <figure><img src="assets/shots/words.jpg" alt="The A to Z word book." loading="lazy" width="1600" height="1103"><figcaption>My Word Book, collected from letter hunts.</figcaption></figure>
-        <figure><img src="assets/shots/players.jpg" alt="The Who's playing pop-up with two players." loading="lazy" width="1600" height="1103"><figcaption>Every child gets their own progress.</figcaption></figure>
+        <figure><img src="assets/shots/map.jpg" alt="The trail map in autumn and winter, with level pictures along a winding path." loading="lazy" width="1600" height="1103"><figcaption>One painted trail through every world</figcaption></figure>
+        <figure><img src="assets/shots/play.jpg" alt="The Busy Kitchen level with found items circled." loading="lazy" width="1600" height="1103"><figcaption>Find everything on the list</figcaption></figure>
+        <figure><img src="assets/shots/shelf.jpg" alt="A wooden bookshelf with five illustrated storybooks." loading="lazy" width="1600" height="1103"><figcaption>My Storybooks: one book for each world</figcaption></figure>
+        <figure><img src="assets/shots/book.jpg" alt="An open storybook page about Lulu the duckling." loading="lazy" width="1600" height="1103"><figcaption>Story pages, read aloud word by word</figcaption></figure>
+        <figure><img src="assets/shots/words.jpg" alt="The A to Z word book." loading="lazy" width="1600" height="1103"><figcaption>My Word Book, filled by letter hunts</figcaption></figure>
+        <figure><img src="assets/shots/players.jpg" alt="The Who's playing pop-up with two players." loading="lazy" width="1600" height="1103"><figcaption>Every child gets their own trail</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- Parents -->
-  <section class="tint-mint" aria-labelledby="parents-title">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">For parents</span>
+  <!-- Promise -->
+  <section class="bg-mint wave-top" aria-labelledby="parents-title">
+    <div class="wrap promise-wrap">
+      <div>
         <h2 id="parents-title">Our promise to families</h2>
-        <p>We make games we're happy to hand to our own children. That means:</p>
+        <p class="lead">We make games we're happy to hand to our own children. That means:</p>
+        <div class="stamps" style="position:relative">
+          <div class="stamp"><b>No ads</b><small>Not now, not ever, in any of our games for children.</small></div>
+          <div class="stamp"><b>No tracking</b><small>No analytics, accounts or data collection. <a href="privacy.html">Read our privacy policy</a>.</small></div>
+          <div class="stamp"><b>No tricks</b><small>No timers, streaks, loot boxes or pressure to keep playing.</small></div>
+          <div class="stamp"><b>Grown-ups only</b><small>Settings sit behind a parents-only check.</small></div>
+          <button class="hider" data-id="raccoon" data-name="Raccoon Riddler" style="right:-22px; bottom:-30px; transform:rotate(12deg)" aria-label="Find the hidden explorer Raccoon Riddler">
+            <img src="assets/art/explorer-raccoon.webp" alt="" width="62" height="62"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 7 C80 6 95 28 93 53 C91 80 69 95 45 93 C20 91 5 71 7 47 C9 23 28 9 57 10"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="promise">
-        <div>No ads<small>Not now, not ever, in any of our games for children.</small></div>
-        <div>No tracking<small>No analytics, no accounts and no data collection. <a href="privacy.html">Read our privacy policy</a>.</small></div>
-        <div>No tricks<small>No timers, streaks, loot boxes or pressure to keep playing.</small></div>
-        <div>Grown-ups only<small>Settings sit behind a parents-only check.</small></div>
+      <div class="promise-art">
+        <div class="cover-card"><img src="assets/art/story-meadow-title.jpg" alt="Pip the squirrel waving outside a tree-house door, at the start of the Meadow story." width="900" height="1200" loading="lazy"></div>
+        <img class="bea" src="assets/art/hero-bea-happy.webp" alt="" width="321" height="360" loading="lazy">
       </div>
     </div>
   </section>
 
   <!-- About + contact -->
-  <section aria-labelledby="about-title">
+  <section class="bg-cream wave-top doodle-bg" aria-labelledby="about-title">
     <div class="wrap">
-      <div class="about-grid" style="margin-bottom:56px">
-        <img src="assets/punvia-icon.svg" alt="The Punvia pomegranate logo" width="140" height="140">
+      <div class="about-grid" style="position:relative">
+        <img src="assets/punvia-icon.svg" alt="The Punvia pomegranate logo" width="150" height="150">
         <div>
-          <span class="eyebrow">About us</span>
           <h2 id="about-title">About Punvia</h2>
-          <p>Punvia LLC is an independent game studio based in New Jersey, USA. We design, build and publish games for young children, starting with Peekaboo Trail. We test with real families, and we read every message parents send us.</p>
+          <p>Punvia LLC is an independent game studio in New Jersey, USA. We design, build and publish games for young children, starting with Peekaboo Trail. We test with real families, and we read every message parents send us.</p>
         </div>
+        <button class="hider" data-id="mouse" data-name="Mouse Sleuth" style="left:110px; bottom:-20px; transform:rotate(8deg)" aria-label="Find the hidden explorer Mouse Sleuth">
+          <img src="assets/art/explorer-mouse.webp" alt="" width="62" height="62"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 7 C80 6 95 28 93 53 C91 80 69 95 45 93 C20 91 5 71 7 47 C9 23 28 9 57 10"/></svg>
+        </button>
       </div>
       <div class="contact-card">
+        <img class="mo" src="assets/art/hero-mo-pointing.webp" alt="" width="278" height="360" loading="lazy">
         <h2>Questions, ideas or feedback?</h2>
-        <p>We'd love to hear from you. For help with a game, see our <a href="support.html" style="color:#fff">support page</a> or write to us.</p>
+        <p>We'd love to hear from you. For help with a game, see our <a href="support.html">support page</a> or write to us.</p>
         <a class="mail" href="mailto:support@punvia.com">support@punvia.com</a>
       </div>
     </div>
   </section>
 
 </main>
+
+<!-- The page's own little hunt: the five hidden explorers above -->
+<aside class="hunt-card away" id="hunt" aria-labelledby="hunt-title">
+  <button class="hunt-close" type="button" aria-label="Hide the hunt">×</button>
+  <h2 id="hunt-title">Peekaboo! 5 explorers are hiding</h2>
+  <p>They're hiding somewhere on this page. Tap one when you spot it.</p>
+  <ul class="hunt-list">
+    <li data-id="fox"><img src="assets/art/explorer-fox.webp" alt="Fox Scout"></li>
+    <li data-id="owl"><img src="assets/art/explorer-owl.webp" alt="Owl Bookworm"></li>
+    <li data-id="frog"><img src="assets/art/explorer-frog.webp" alt="Froggy Finder"></li>
+    <li data-id="raccoon"><img src="assets/art/explorer-raccoon.webp" alt="Raccoon Riddler"></li>
+    <li data-id="mouse"><img src="assets/art/explorer-mouse.webp" alt="Mouse Sleuth"></li>
+  </ul>
+  <p class="hunt-done" role="status" aria-live="polite"></p>
+</aside>
+<button class="hunt-tab" id="hunt-tab" type="button" hidden>🔍 <span>5</span> hiding</button>
 
 <footer class="site-footer">
   <div class="wrap">
