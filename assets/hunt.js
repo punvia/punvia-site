@@ -38,6 +38,11 @@
   }
   window.addEventListener("scroll", maybeShow, { passive: true });
   setTimeout(() => { if (!shown && !dismissed) { shown = true; show(); } }, 6000);
+  // On phones the card would cover too much, so the hunt starts as the small button.
+  if (window.matchMedia("(max-width: 680px)").matches) {
+    shown = true; window.removeEventListener("scroll", maybeShow);
+    setTimeout(() => { updateTab(); tab.hidden = false; }, 1500);
+  }
 
   function confetti() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
