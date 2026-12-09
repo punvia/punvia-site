@@ -453,3 +453,79 @@ details > div { padding-bottom: 14px; color: var(--ink-soft); }
   .hero { padding-top: 26px; }
   .hero-art .hider { top: 2% !important; }
 }
+
+/* ---------- Watercolour paper: soft washes behind each section, a loose brush stroke now and then ---------- */
+/* Sections share one cream paper. Washes sit partly off the edges and spill past section edges, so
+   nothing ends in a hard line; a few strokes sweep across where one section meets the next. */
+main { position: relative; }
+main section > * { position: relative; z-index: 2; }
+.wc { background: none; }
+.wc::before, .wc::after { content: ""; position: absolute; pointer-events: none; }
+.wc::before { inset: -160px 0; z-index: 0; background-repeat: no-repeat; }
+.wc::after { z-index: 1; left: -6%; width: 112%; height: 170px; top: -85px; background: center / 100% 100% no-repeat; opacity: 0.5; display: none; }
+
+.hero.wc::before {
+  inset: -40px 0 -160px;
+  background-image: url("art/wash-peach.webp"), url("art/wash-butter.webp");
+  background-size: 980px auto, 760px auto;
+  background-position: right -200px top 0, left -280px bottom 40px;
+}
+#peekaboo-trail.wc::before {
+  background-image: url("art/wash-sky.webp");
+  background-size: 900px auto; background-position: right -300px center;
+}
+#worlds.wc::before {
+  background-image: url("art/wash-lavender.webp"), url("art/wash-mint.webp");
+  background-size: 820px auto, 900px auto;
+  background-position: left -320px top 40px, right -260px bottom 20px;
+}
+[aria-labelledby="features-title"].wc::before {
+  /* the longest section: one wash beside each feature, alternating sides, painted twice for more colour */
+  background-image:
+    url("art/wash-butter.webp"), url("art/wash-butter.webp"),
+    url("art/wash-sky.webp"), url("art/wash-sky.webp"),
+    url("art/wash-peach.webp"), url("art/wash-peach.webp"),
+    url("art/wash-mint.webp"), url("art/wash-mint.webp");
+  background-size: 860px auto, 860px auto, 860px auto, 860px auto, 820px auto, 820px auto, 860px auto, 860px auto;
+  background-position:
+    left -300px top 10%, left -300px top 10%,
+    right -300px top 37%, right -300px top 37%,
+    left -300px top 64%, left -300px top 64%,
+    right -300px top 92%, right -300px top 92%;
+}
+.parade-section.wc::before {
+  background-image: url("art/wash-mint.webp");
+  background-size: 1000px auto; background-position: left -260px center;
+}
+#approach.wc::before {
+  background-image: url("art/wash-peach.webp"), url("art/wash-lavender.webp");
+  background-size: 860px auto, 760px auto;
+  background-position: right -300px top 40px, left -300px bottom 0;
+}
+[aria-labelledby="gallery-title"].wc::before {
+  background-image: url("art/wash-sky.webp");
+  background-size: 1000px auto; background-position: left -320px top 20px;
+}
+[aria-labelledby="parents-title"].wc::before {
+  background-image: url("art/wash-lavender.webp"), url("art/wash-butter.webp");
+  background-size: 900px auto, 760px auto;
+  background-position: right -280px center, left -320px bottom 0;
+}
+[aria-labelledby="about-title"].wc::before {
+  inset: -160px 0 0;
+  background-image: url("art/wash-peach.webp"), url("art/wash-mint.webp");
+  background-size: 860px auto, 820px auto;
+  background-position: left -320px top 60px, right -300px bottom 40px;
+}
+
+/* the strokes: four different hands, each used once */
+#peekaboo-trail.wc::after { display: block; background-image: url("art/stroke-sun.webp"); height: 190px; top: -95px; left: -2%; width: 96%; transform: rotate(-1.5deg); opacity: 0.55; }
+[aria-labelledby="features-title"].wc::after { display: block; background-image: url("art/stroke-sky.webp"); height: 210px; top: -105px; left: 4%; width: 104%; opacity: 0.45; }
+#approach.wc::after { display: block; background-image: url("art/stroke-coral.webp"); height: 180px; top: -90px; transform: rotate(1.5deg); opacity: 0.42; }
+[aria-labelledby="parents-title"].wc::after { display: block; background-image: url("art/stroke-leaf.webp"); height: 140px; top: -70px; left: -8%; width: 100%; transform: scaleX(-1) rotate(-2deg); opacity: 0.45; }
+
+@media (max-width: 680px) {
+  .wc::before { background-size: 520px auto !important; }
+  .wc::after { height: 96px !important; top: -48px !important; left: -20% !important; width: 140% !important; }
+}
+.parade-section.wc { overflow: visible; }
