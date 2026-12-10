@@ -114,8 +114,40 @@ p { margin: 0 0 1em; }
 .brand:hover img.icon { transform: rotate(-12deg) scale(1.08); }
 .brand img.word { height: 24px; width: auto; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
-.nav a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 500; font-size: 1.02rem; padding: 8px 13px; border-radius: 999px; }
-.nav a:hover, .nav a[aria-current="page"] { background: #fff; color: var(--coral-deep); box-shadow: inset 0 0 0 2px var(--coral); }
+.nav a { position: relative; isolation: isolate; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 500; font-size: 1.02rem; padding: 8px 13px; border-radius: 999px;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+/* Hover: the word grows, a pale drop of watercolor blooms behind it, and the letters are brushed over
+   with watercolor paint from left to right. */
+.nav a::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -12px -18px; background: url("art/wash-peach.webp") center / 100% 100% no-repeat;
+  opacity: 0; transform: scale(.12) rotate(-25deg); filter: blur(8px) saturate(1.8);
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .3s, filter .7s;
+}
+.nav a[href*="worlds"]::before { background-image: url("art/wash-sky.webp"); }
+.nav a[href*="faq"]::before { background-image: url("art/wash-mint.webp"); }
+.nav a[href*="support"]::before { background-image: url("art/wash-butter.webp"); }
+.nav a[href*="privacy"]::before { background-image: url("art/wash-lavender.webp"); }
+.nav a:hover, .nav a:focus-visible { transform: scale(1.25); }
+.nav a:hover::before, .nav a:focus-visible::before, .nav a[aria-current="page"]::before { opacity: 1; transform: none; filter: blur(0) saturate(1.8); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .nav a {
+    --p1: #D9583A; --p2: #F29A72; --p3: #B8432F;
+    color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat;
+    background-image:
+      radial-gradient(ellipse 40% 70% at 22% 35%, rgba(255, 255, 255, .45), transparent 70%),
+      radial-gradient(ellipse 45% 80% at 78% 70%, var(--p3), transparent 75%),
+      linear-gradient(100deg, var(--p1), var(--p2) 45%, var(--p1) 70%, var(--p3)),
+      linear-gradient(var(--ink), var(--ink));
+    background-size: 0% 100%, 0% 100%, 0% 100%, 100% 100%;
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background-size .55s cubic-bezier(.3, .7, .3, 1);
+  }
+  .nav a[href*="worlds"] { --p1: #2F7FBF; --p2: #6CB4E4; --p3: #245E98; }
+  .nav a[href*="faq"] { --p1: #3A9457; --p2: #74C690; --p3: #2A7446; }
+  .nav a[href*="support"] { --p1: #C27408; --p2: #E0A020; --p3: #A05A06; }
+  .nav a[href*="privacy"] { --p1: #7657C2; --p2: #A98BE0; --p3: #5A40A3; }
+  .nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%; }
+}
 @media (max-width: 680px) {
   .site-header .wrap { height: 58px; gap: 8px; width: 100%; padding-left: 14px; }
   .brand img.icon { width: 32px; height: 32px; }
@@ -124,6 +156,7 @@ p { margin: 0 0 1em; }
     -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 6px 10px; font-size: 0.95rem; white-space: nowrap; }
+  .nav a:hover, .nav a:focus-visible { transform: none; }
 }
 
 /* ---------- Buttons (the game's chunky ones) ---------- */
@@ -529,3 +562,43 @@ main section > * { position: relative; z-index: 2; }
   .wc::after { height: 96px !important; top: -48px !important; left: -20% !important; width: 140% !important; }
 }
 .parade-section.wc { overflow: visible; }
+
+/* ---------- 2026-12-10: trust line, how it plays, FAQ, launch card ---------- */
+.trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 22px 0 0; }
+.trust li { font-family: var(--display); font-weight: 500; font-size: 0.98rem; padding: 4px 12px 4px 30px; border-radius: 999px;
+  background: #fff; box-shadow: inset 0 0 0 2px var(--line); position: relative; }
+.trust li::before { content: ""; position: absolute; left: 11px; top: 50%; width: 11px; height: 6px; margin-top: -5px;
+  border-left: 3px solid var(--leaf-deep); border-bottom: 3px solid var(--leaf-deep); transform: rotate(-45deg); }
+.cta-note { font-size: 0.92rem; color: var(--ink-soft); margin: 12px 0 0; max-width: 34em; }
+
+.steps-title { font-size: 1.35rem; margin-top: 26px; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 14px 0 0; display: grid; gap: 14px; }
+.steps li { counter-increment: step; position: relative; padding: 14px 16px 14px 62px; background: #fff; border-radius: 18px;
+  box-shadow: var(--shadow); color: var(--ink-soft); line-height: 1.5; }
+.steps li::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: #fff; background: var(--coral); transform: rotate(-6deg); }
+.steps li:nth-child(2)::before { background: var(--sky-deep); transform: rotate(5deg); }
+.steps li:nth-child(3)::before { background: var(--leaf-deep); }
+.steps b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--ink); margin-bottom: 2px; }
+
+.faq-wrap { max-width: 820px; }
+.faq { display: grid; gap: 12px; }
+.faq details { background: #fff; border-radius: 18px; box-shadow: var(--shadow); }
+.faq summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 600; font-size: 1.15rem;
+  padding: 16px 52px 16px 22px; position: relative; min-height: 44px; border-radius: 18px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px;
+  border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--ink); font-size: 1.3rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; background: var(--sky); }
+.faq details p { margin: 0; padding: 0 22px 18px; color: var(--ink-soft); }
+.faq-more { text-align: center; margin-top: 22px; color: var(--ink-soft); }
+
+.launch-card { position: relative; text-align: center; background: #fff; border: 3px dashed var(--coral); border-radius: var(--radius);
+  padding: 46px 28px 40px; max-width: 760px; margin: 120px auto 0; box-shadow: var(--shadow); }
+.launch-card p { color: var(--ink-soft); max-width: 32em; margin-inline: auto; }
+.launch-card .btn { margin-top: 10px; }
+.launch-card .cta-note { margin-top: 16px; }
+.launch-card .pip { position: absolute; width: 130px; left: 26px; top: -80px; transform: rotate(-6deg); filter: drop-shadow(0 10px 12px rgba(47,54,64,.2)); }
+@media (max-width: 640px) { .launch-card { padding-top: 70px; } .launch-card .pip { width: 104px; left: calc(50% - 52px); top: -70px; } }
+
+.site-footer .legal { flex-basis: 100%; margin: 0; font-size: 0.82rem; }
