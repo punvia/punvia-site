@@ -236,16 +236,19 @@ section { padding: 96px 0; position: relative; }
 .app-line h2 { margin: 0; }
 .app-line .meta { font-family: var(--display); color: var(--ink-soft); }
 .meet p { color: var(--ink-soft); }
-.facts { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+.facts { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+@media (max-width: 1180px) { .facts { max-width: 250px; } }  /* four in a row, or two by two */
 .fact {
-  width: 128px; height: 128px; border-radius: 50%; display: grid; place-content: center; text-align: center;
-  background: #fff; border: 3px dashed var(--sun-deep); box-shadow: var(--shadow); padding: 12px;
+  width: 118px; height: 118px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: #fff; border: 3px dashed var(--sun-deep); box-shadow: var(--shadow); padding: 10px;
 }
 .fact:nth-child(2) { border-color: var(--sky-deep); transform: rotate(4deg); }
 .fact:nth-child(3) { border-color: var(--leaf); transform: rotate(-3deg); }
+.fact:nth-child(4) { border-color: var(--coral); transform: rotate(3deg); }
 .fact b { font-family: var(--display); font-size: 2.3rem; font-weight: 600; line-height: 1; color: var(--coral); }
 .fact:nth-child(2) b { color: var(--sky-deep); }
 .fact:nth-child(3) b { color: var(--leaf-deep); }
+.fact:nth-child(4) b { color: var(--coral-deep); }
 .fact span { font-size: 0.82rem; line-height: 1.25; color: var(--ink-soft); margin-top: 4px; }
 .device { border-radius: 26px; padding: 10px; background: var(--ink); box-shadow: 0 28px 56px rgba(47, 54, 64, 0.25); }
 .device img { border-radius: 18px; }
@@ -472,8 +475,8 @@ details > div { padding-bottom: 14px; color: var(--ink-soft); }
 /* ---------- Phones ---------- */
 @media (max-width: 680px) {
   .site-header { position: relative; }
-  .facts { gap: 10px; flex-wrap: nowrap; }
-  .fact { width: 100px; height: 100px; padding: 8px; }
+  .facts { gap: 12px; justify-content: center; max-width: 250px; margin-inline: auto; }  /* two by two */
+  .fact { width: 110px; height: 110px; padding: 8px; }
   .fact b { font-size: 1.8rem; }
   .fact span { font-size: 0.72rem; }
   .hunt-card { padding: 10px 12px; }
@@ -518,13 +521,15 @@ main section > * { position: relative; z-index: 2; }
     url("art/wash-butter.webp"), url("art/wash-butter.webp"),
     url("art/wash-sky.webp"), url("art/wash-sky.webp"),
     url("art/wash-peach.webp"), url("art/wash-peach.webp"),
-    url("art/wash-mint.webp"), url("art/wash-mint.webp");
-  background-size: 860px auto, 860px auto, 860px auto, 860px auto, 820px auto, 820px auto, 860px auto, 860px auto;
+    url("art/wash-mint.webp"), url("art/wash-mint.webp"),
+    url("art/wash-lavender.webp"), url("art/wash-lavender.webp");
+  background-size: 860px auto, 860px auto, 860px auto, 860px auto, 820px auto, 820px auto, 860px auto, 860px auto, 860px auto, 860px auto;
   background-position:
-    left -300px top 10%, left -300px top 10%,
-    right -300px top 37%, right -300px top 37%,
-    left -300px top 64%, left -300px top 64%,
-    right -300px top 92%, right -300px top 92%;
+    left -300px top 8%, left -300px top 8%,
+    right -300px top 29%, right -300px top 29%,
+    left -300px top 51%, left -300px top 51%,
+    right -300px top 73%, right -300px top 73%,
+    left -300px top 95%, left -300px top 95%;
 }
 .parade-section.wc::before {
   background-image: url("art/wash-mint.webp");
