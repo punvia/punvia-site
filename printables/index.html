@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Printable seek and find for kids: free PDFs, ages 3–4 — Punvia</title>
-  <meta name="description" content="10 free printable seek-and-find pictures for kids ages 3–4, each with a checklist and answers. No sign-up.">
+  <title>Printable seek and find for kids: free PDFs, ages 3–8 — Punvia</title>
+  <meta name="description" content="10 free printable seek-and-find pictures for kids ages 3–8, each with a checklist and answers. No sign-up.">
   <link rel="canonical" href="https://www.punvia.com/printables/">
-  <meta property="og:title" content="Printable seek and find for kids: free PDFs, ages 3–4 — Punvia">
-  <meta property="og:description" content="10 free printable seek-and-find pictures for kids ages 3–4, each with a checklist and answers. No sign-up.">
+  <meta property="og:title" content="Printable seek and find for kids: free PDFs, ages 3–8 — Punvia">
+  <meta property="og:description" content="10 free printable seek-and-find pictures for kids ages 3–8, each with a checklist and answers. No sign-up.">
   <meta property="og:image" content="https://www.punvia.com/assets/printables/share.jpg">
   <meta property="og:url" content="https://www.punvia.com/printables/">
   <meta property="og:type" content="website">
@@ -17,7 +17,8 @@
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css?v=16">
-  <link rel="stylesheet" href="../assets/printables.css?v=1">
+  <link rel="stylesheet" href="../assets/printables.css?v=2">
+  <script src="../assets/printables.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,23 +43,27 @@
   <div class="narrow page-hero">
     <span class="eyebrow">Free printables</span>
     <h1>Printable seek and find for kids</h1>
-    <p class="lead">We make Peekaboo Trail, a quiet seek-and-find game for ages 3–8. Here are 10 of its pictures as free sheets to print, for ages 3–4. No sign-up, no email.</p>
+    <p class="lead">We make Peekaboo Trail, a quiet seek-and-find game for ages 3–8. Here are 10 of its pictures as free sheets to print, with a version for younger kids and one for older kids. No sign-up, no email.</p>
+    <div class="toggle" role="group" aria-label="Pick a version" hidden>
+        <button type="button" data-pick="younger">Younger kids<small>ages 3–5</small></button>
+        <button type="button" data-pick="older">Older kids<small>6 and up</small></button>
+      </div>
     
     <ol class="how"><li><b>Print</b> a picture and its checklist.</li><li><b>Find</b> each thing. Circle it if you like.</li><li><b>Check it off.</b> Answers are on the last page.</li></ol>
   </div>
   <section class="wrap" aria-labelledby="w-meadow">
-      <h2 id="w-meadow">Meadow <small>ages 3–4</small></h2>
+      <h2 id="w-meadow">Meadow</h2>
       <ul class="sheets">
-        <li><a href="sunny-garden.html"><img src="../assets/printables/sunny-garden-small.webp" alt="" width="360" height="480" loading="lazy"><b>Sunny Garden</b><span>Picture list</span></a></li>
-        <li><a href="ocean-floor.html"><img src="../assets/printables/ocean-floor-small.webp" alt="" width="360" height="480" loading="lazy"><b>Ocean Floor</b><span>Picture list</span></a></li>
-        <li><a href="starry-night.html"><img src="../assets/printables/starry-night-small.webp" alt="" width="360" height="480" loading="lazy"><b>Starry Night</b><span>Picture list</span></a></li>
-        <li><a href="busy-kitchen.html"><img src="../assets/printables/busy-kitchen-small.webp" alt="" width="360" height="480" loading="lazy"><b>Busy Kitchen</b><span>Picture list</span></a></li>
-        <li><a href="deep-forest.html"><img src="../assets/printables/deep-forest-small.webp" alt="" width="360" height="480" loading="lazy"><b>Deep Forest</b><span>Picture list</span></a></li>
-        <li><a href="city-lights.html"><img src="../assets/printables/city-lights-small.webp" alt="" width="360" height="480" loading="lazy"><b>City Lights</b><span>Picture list</span></a></li>
-        <li><a href="sunny-beach.html"><img src="../assets/printables/sunny-beach-small.webp" alt="" width="360" height="480" loading="lazy"><b>Sunny Beach</b><span>Words</span></a></li>
-        <li><a href="cozy-library.html"><img src="../assets/printables/cozy-library-small.webp" alt="" width="360" height="480" loading="lazy"><b>Cozy Library</b><span>Picture list</span></a></li>
-        <li><a href="toy-room.html"><img src="../assets/printables/toy-room-small.webp" alt="" width="360" height="480" loading="lazy"><b>Toy Room</b><span>Picture list</span></a></li>
-        <li><a href="snowy-village.html"><img src="../assets/printables/snowy-village-small.webp" alt="" width="360" height="480" loading="lazy"><b>Snowy Village</b><span>Picture list</span></a></li>
+        <li><a data-keep href="sunny-garden.html"><img src="../assets/printables/sunny-garden-small.webp" alt="" width="360" height="480" loading="lazy"><b>Sunny Garden</b><span data-v="younger">Picture list</span><span data-v="older">Words · Letter sounds</span></a></li>
+        <li><a data-keep href="ocean-floor.html"><img src="../assets/printables/ocean-floor-small.webp" alt="" width="360" height="480" loading="lazy"><b>Ocean Floor</b><span data-v="younger">Picture list</span><span data-v="older">Words · Letter sounds</span></a></li>
+        <li><a data-keep href="starry-night.html"><img src="../assets/printables/starry-night-small.webp" alt="" width="360" height="480" loading="lazy"><b>Starry Night</b><span data-v="younger">Picture list</span><span data-v="older">Words · Letter sounds</span></a></li>
+        <li><a data-keep href="busy-kitchen.html"><img src="../assets/printables/busy-kitchen-small.webp" alt="" width="360" height="480" loading="lazy"><b>Busy Kitchen</b><span data-v="younger">Picture list</span><span data-v="older">Words</span></a></li>
+        <li><a data-keep href="deep-forest.html"><img src="../assets/printables/deep-forest-small.webp" alt="" width="360" height="480" loading="lazy"><b>Deep Forest</b><span data-v="younger">Picture list</span><span data-v="older">Words · Letter sounds</span></a></li>
+        <li><a data-keep href="city-lights.html"><img src="../assets/printables/city-lights-small.webp" alt="" width="360" height="480" loading="lazy"><b>City Lights</b><span data-v="younger">Picture list</span><span data-v="older">Words</span></a></li>
+        <li><a data-keep href="sunny-beach.html"><img src="../assets/printables/sunny-beach-small.webp" alt="" width="360" height="480" loading="lazy"><b>Sunny Beach</b><span>Words</span></a></li>
+        <li><a data-keep href="cozy-library.html"><img src="../assets/printables/cozy-library-small.webp" alt="" width="360" height="480" loading="lazy"><b>Cozy Library</b><span data-v="younger">Picture list</span><span data-v="older">Words</span></a></li>
+        <li><a data-keep href="toy-room.html"><img src="../assets/printables/toy-room-small.webp" alt="" width="360" height="480" loading="lazy"><b>Toy Room</b><span data-v="younger">Picture list</span><span data-v="older">Words · Letter sounds</span></a></li>
+        <li><a data-keep href="snowy-village.html"><img src="../assets/printables/snowy-village-small.webp" alt="" width="360" height="480" loading="lazy"><b>Snowy Village</b><span data-v="younger">Picture list</span><span data-v="older">Words · Letter sounds</span></a></li>
       </ul>
   </section>
   <div class="narrow doc">
