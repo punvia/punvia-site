@@ -1,0 +1,30 @@
+/* The printables pages (written by HiddenFinder/tools/printables/make_printables.py). */
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.jump a { font-family: var(--display); font-weight: 600; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 16px; color: var(--ink); text-decoration: none; line-height: 1.2; }
+.jump a:hover { background: var(--sun); }
+.jump small { display: block; font-weight: 500; color: var(--ink-soft); }
+.how { padding-left: 1.2em; margin: 22px 0 0; }
+section h2 small { font-size: 0.5em; font-weight: 500; color: var(--ink-soft); margin-left: 6px; }
+.sheets { list-style: none; padding: 0; margin: 18px 0 64px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.sheets a { display: block; color: var(--ink); text-decoration: none; }
+.sheets img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 10px; transition: transform .2s; }
+.sheets a:hover img { transform: translateY(-4px); }
+.sheets b { display: block; font-family: var(--display); font-weight: 600; line-height: 1.2; }
+.sheets span { font-size: 0.88rem; color: var(--ink-soft); }
+.sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; padding: 48px 0; align-items: start; }
+.sheet h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.sheet h2 { font-size: 1.5rem; margin-top: 1.4em; }
+.sheet-pic img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+.sheet-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheet-tags span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 0.92rem; }
+.find { columns: 2; padding-left: 1.2em; }
+.find li { break-inside: avoid; }
+.sheet-next { display: flex; justify-content: space-between; gap: 18px; margin-top: 28px; }
+.game-card { display: flex; gap: 24px; align-items: flex-start; }
+.game-card img { border-radius: 20px; flex: none; }
+.game-card h2 { margin-top: 0; }
+@media (max-width: 760px) {
+  .sheet { grid-template-columns: 1fr; gap: 28px; padding: 28px 0; }
+  .sheets { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .game-card { flex-direction: column; }
+}
