@@ -289,6 +289,15 @@ section { padding: 96px 0; position: relative; }
   .book { scroll-snap-align: center; }
 }
 
+/* ---------- Ages and bedtime books ---------- */
+.ages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.age { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; display: grid; grid-template-columns: 38% 1fr; gap: 20px; align-items: start; }
+.age img { width: 100%; height: auto; border-radius: 6px 12px 12px 6px; box-shadow: 0 8px 18px rgba(47, 54, 64, .2); }
+.age h3 { font-size: 1.3rem; margin: 10px 0 6px; }
+.age p { font-size: 1rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+.shelf.bedtime { padding-top: 0; }
+@media (max-width: 1000px) { .ages { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; } .age { grid-template-columns: 30% 1fr; } }
+
 /* ---------- Features (store headlines) ---------- */
 .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 70px; align-items: center; }
 .feature + .feature { margin-top: 110px; }
